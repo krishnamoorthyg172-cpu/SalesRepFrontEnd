@@ -1,0 +1,313 @@
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">
+    <span class="logo-icon">S</span>
+    SalesPro
+  </div>
+
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#commission">Commission</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <div class="nav-buttons">
+    <a routerLink="/customer-prebooking"
+       class="btn-outline">
+      Customer Booking
+    </a>
+
+    <a routerLink="/sales-login"
+       class="btn-primary">
+      Sales Login
+    </a>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <span class="tag">WELCOME TO SALESPRO</span>
+
+    <h1>
+      Manage Your Sales.
+      <span>Grow Your Business.</span>
+    </h1>
+
+    <p>
+      A smart Sales Representative Management System
+      to manage customers, product bookings, sales
+      performance and commission calculations in one place.
+    </p>
+
+    <div class="hero-buttons">
+
+      <a routerLink="/customer-prebooking"
+         class="btn-primary">
+        Book Your Product →
+      </a>
+
+      <a routerLink="/sales-login"
+         class="btn-outline">
+        Sales Representative Login
+      </a>
+
+    </div>
+
+    <div class="hero-stats">
+
+      <div>
+        <h2>500+</h2>
+        <p>Happy Customers</p>
+      </div>
+
+      <div>
+        <h2>100+</h2>
+        <p>Sales Representatives</p>
+      </div>
+
+      <div>
+        <h2>24/7</h2>
+        <p>Customer Booking</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="hero-image">
+    <div class="dashboard-card">
+
+      <h3>Sales Overview</h3>
+
+      <div class="dashboard-item">
+        <span>Total Sales</span>
+        <strong>₹5,00,000</strong>
+      </div>
+
+      <div class="dashboard-item">
+        <span>Customers</span>
+        <strong>250+</strong>
+      </div>
+
+      <div class="dashboard-item">
+        <span>Commission</span>
+        <strong>₹25,000</strong>
+      </div>
+
+      <div class="chart">
+        <div style="height:40%"></div>
+        <div style="height:65%"></div>
+        <div style="height:50%"></div>
+        <div style="height:85%"></div>
+        <div style="height:70%"></div>
+        <div style="height:100%"></div>
+      </div>
+
+      <p class="chart-label">Monthly Sales Performance</p>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about section" id="about">
+
+  <div class="section-heading">
+    <span>ABOUT OUR COMPANY</span>
+    <h2>One Platform for Your Sales Business</h2>
+    <p>
+      Our system makes sales management easier,
+      faster and more transparent.
+    </p>
+  </div>
+
+  <div class="feature-grid">
+
+    <div class="feature-card">
+      <div class="feature-icon">👥</div>
+      <h3>Sales Management</h3>
+      <p>Manage sales representatives and track their performance.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📦</div>
+      <h3>Customer Booking</h3>
+      <p>Customers can easily pre-book products online.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">💰</div>
+      <h3>Commission Tracking</h3>
+      <p>Calculate sales representative commission automatically.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="products section" id="products">
+
+  <div class="section-heading">
+    <span>OUR PRODUCTS</span>
+    <h2>Explore Our Products</h2>
+    <p>Choose a product and submit your pre-booking.</p>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="product-card"
+         *ngFor="let product of products">
+
+      <div class="product-icon">
+        {{ product.icon }}
+      </div>
+
+      <h3>{{ product.name }}</h3>
+
+      <p>{{ product.description }}</p>
+
+      <h2>₹{{ product.price | number }}</h2>
+
+      <a routerLink="/customer-prebooking"
+         class="btn-primary product-button">
+        Pre-Book Now
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- COMMISSION CALCULATOR -->
+<section class="commission section" id="commission">
+
+  <div class="section-heading">
+    <span>COMMISSION CALCULATOR</span>
+    <h2>Calculate Your Sales Commission</h2>
+    <p>Estimate your commission based on sales amount.</p>
+  </div>
+
+  <div class="calculator">
+
+    <div class="calculator-form">
+
+      <label>Sales Amount (₹)</label>
+
+      <input
+        type="number"
+        [(ngModel)]="productAmount"
+        min="0"
+        placeholder="Enter sales amount">
+
+      <label>Commission Rate (%)</label>
+
+      <input
+        type="number"
+        [(ngModel)]="commissionRate"
+        min="0"
+        max="100"
+        placeholder="Enter commission rate">
+
+    </div>
+
+    <div class="calculator-result">
+
+      <p>Estimated Commission</p>
+
+      <h1>
+        ₹{{ commissionAmount | number:'1.2-2' }}
+      </h1>
+
+      <div class="result-details">
+        <p>
+          Sales Amount:
+          <strong>₹{{ productAmount | number }}</strong>
+        </p>
+
+        <p>
+          Commission Rate:
+          <strong>{{ commissionRate }}%</strong>
+        </p>
+
+        <p>
+          Total with Commission:
+          <strong>₹{{ totalAmount | number:'1.2-2' }}</strong>
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact section" id="contact">
+
+  <div class="contact-content">
+    <span>GET STARTED TODAY</span>
+
+    <h2>Ready to Grow Your Business?</h2>
+
+    <p>
+      Book your product or join our sales team today.
+    </p>
+
+    <div class="hero-buttons">
+
+      <a routerLink="/customer-prebooking"
+         class="btn-primary">
+        Customer Pre-Booking
+      </a>
+
+      <a routerLink="/sales-login"
+         class="btn-light">
+        Sales Representative Login
+      </a>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="footer-content">
+
+    <div>
+      <h2>SalesPro</h2>
+      <p>Smart Sales Representative Management System.</p>
+    </div>
+
+    <div>
+      <h3>Quick Links</h3>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+    </div>
+
+    <div>
+      <h3>Services</h3>
+      <a href="#commission">Commission Calculation</a>
+      <a routerLink="/customer-prebooking">Customer Booking</a>
+      <a routerLink="/sales-login">Sales Login</a>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © 2026 SalesPro Management. All Rights Reserved.
+  </div>
+
+</footer>
+
