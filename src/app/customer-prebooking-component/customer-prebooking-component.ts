@@ -33,7 +33,7 @@ export class CustomerPrebookingComponent {
   saveCustomer() {
 
     this.http.post(
-      'http://localhost:8080/addCustomerPrebooking',
+      'https://salesrepbackend-3.onrender.com/addCustomerPrebooking',
       this.customer
     ).subscribe(response => {
 
